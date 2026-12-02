@@ -127,3 +127,18 @@ if (regex_search(s, match, pattern)) {
 }
 ```
 
+#### 3. Iterators to extract every match
+```{Rcpp}
+string s = "10 apples, 20 oranges, 30 bananas";
+
+regex pattern(R"(\d+)");
+
+sregex_iterator begin(s.begin(), s.end(), pattern);
+sregex_iterator end;
+
+for (auto it = begin; it != end; ++it) {
+    cout << "Value: " << it->str()
+         << ", Position: " << it->position() << endl;
+}
+```
+
